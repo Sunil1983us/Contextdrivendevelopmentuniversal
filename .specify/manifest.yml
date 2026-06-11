@@ -1,0 +1,56 @@
+# ╔══════════════════════════════════════════════════════╗
+# ║  SDD MANIFEST — Fill this for every new project     ║
+# ║  This drives what the agent generates               ║
+# ╚══════════════════════════════════════════════════════╝
+
+project:
+  name: "Your Service Name"
+  type: "microservice"           # microservice | monolith | library | cli
+  domain: "custom"               # payments | ecommerce | hr | logistics | custom
+  scope: "pilot"                 # pilot | mvp | full
+  feature: "your-feature-name"
+  context_file: "your-feature.md"
+
+stack:
+  language: "java"               # java | typescript | python | go
+  framework: "spring-boot"       # spring-boot | express | fastapi | django | gin
+  database: "postgresql"         # postgresql | mysql | mongodb | none
+  cache: "redis"                 # redis | memcached | none
+  messaging: "none"              # rabbitmq | kafka | sqs | none
+  deployment: "docker"           # docker | kubernetes | serverless
+
+agents:
+  primary: "claude-code"         # claude-code | copilot
+  secondary: "copilot"           # claude-code | copilot | none
+
+generate:
+  documents:
+    brd: true
+    srd: true
+    analyze: true                # Risk + dependency + complexity analysis
+    arch: true
+    hld: true
+    lld: false                   # Enable for mvp+
+    data_model: true             # false if no database
+    api_spec: true
+    resilience: false            # Enable for mvp+
+    investigation: false         # Enable for full
+    security_design: false       # Enable for full
+    sla_design: false            # Enable for full
+
+  delivery:
+    stories: true                # Feature → Story → Task hierarchy (at TASK verb)
+    plan: true
+    tasks: true
+    adr: false                   # Enable for mvp+
+    jira: true                   # Jira export (generated at TASK verb)
+    qa_cases: false              # Enable for mvp+
+    postman: false               # Enable with qa_cases
+    openapi: true
+    runbook: false               # Enable for mvp+
+
+pr_rules:
+  max_lines_per_pr: 400
+  max_files_per_pr: 5
+  max_class_lines: 200
+  require_tests_in_pr: true
